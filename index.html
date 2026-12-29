@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spin Wheel</title>
+  <meta name="description" content="Add names, spin the wheel and keep track of every winner.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="stage" aria-label="Wheel">
+      <h1 class="sr-only">Spin Wheel</h1>
+      <button class="btn toggle" id="togglePanel" type="button" aria-expanded="true" aria-controls="panel">Hide panel</button>
+      <div class="wheel-wrap">
+        <canvas id="wheel" role="img" aria-label="Wheel with the current entries"></canvas>
+        <span class="pointer" aria-hidden="true"></span>
+      </div>
+      <p class="winner" id="winner" role="status">Ready to spin</p>
+      <button class="btn primary" id="spin" type="button">Spin</button>
+    </section>
+
+    <aside class="panel" id="panel" aria-label="Entries and results">
+      <div class="tabs" role="group" aria-label="Panel view">
+        <button class="btn tab" id="tabEntries" type="button" aria-pressed="true">Entries <span id="entryCount">0</span></button>
+        <button class="btn tab" id="tabResults" type="button" aria-pressed="false">Results <span id="resultCount">0</span></button>
+      </div>
+
+      <div class="view" id="entriesView">
+        <label for="entries">One name per line</label>
+        <textarea id="entries" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row">
+          <button class="btn" id="shuffle" type="button">Shuffle</button>
+          <button class="btn" id="sort" type="button">Sort</button>
+        </div>
+        <label class="check"><input type="checkbox" id="removeWinner" checked> Remove winner after each spin</label>
+      </div>
+
+      <div class="view" id="resultsView" hidden>
+        <p class="empty" id="noResults">No winners yet.</p>
+        <ol id="results"></ol>
+        <button class="btn" id="clearResults" type="button">Clear results</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="wheel.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
